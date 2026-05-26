@@ -1,0 +1,305 @@
+```html
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>A Szerencsejáték Története</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        scroll-behavior:smooth;
+    }
+
+    body{
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg,#0f172a,#1e293b,#111827);
+        color:white;
+        overflow-x:hidden;
+    }
+
+    header{
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        text-align:center;
+        background:
+            radial-gradient(circle at top,#f59e0b55,transparent 40%),
+            linear-gradient(to bottom,#111827,#0f172a);
+        padding:20px;
+    }
+
+    header h1{
+        font-size:4rem;
+        color:#fbbf24;
+        text-shadow:0 0 20px #f59e0b;
+        animation: glow 2s infinite alternate;
+    }
+
+    header p{
+        margin-top:20px;
+        font-size:1.3rem;
+        max-width:800px;
+        color:#ddd;
+    }
+
+    @keyframes glow{
+        from{
+            text-shadow:0 0 10px #f59e0b;
+        }
+        to{
+            text-shadow:0 0 30px #fbbf24,0 0 60px #f59e0b;
+        }
+    }
+
+    nav{
+        position:sticky;
+        top:0;
+        z-index:999;
+        background:#000000cc;
+        backdrop-filter: blur(10px);
+        padding:15px;
+        text-align:center;
+    }
+
+    nav a{
+        color:#fbbf24;
+        text-decoration:none;
+        margin:0 15px;
+        font-weight:bold;
+        transition:0.3s;
+    }
+
+    nav a:hover{
+        color:white;
+        text-shadow:0 0 10px gold;
+    }
+
+    section{
+        padding:80px 10%;
+    }
+
+    .card{
+        background:rgba(255,255,255,0.05);
+        border:1px solid rgba(255,255,255,0.1);
+        border-radius:20px;
+        padding:30px;
+        margin-top:30px;
+        backdrop-filter:blur(10px);
+        transition:0.4s;
+        box-shadow:0 0 20px rgba(0,0,0,0.4);
+    }
+
+    .card:hover{
+        transform:translateY(-10px) scale(1.02);
+        box-shadow:0 0 30px rgba(251,191,36,0.5);
+    }
+
+    h2{
+        font-size:2.5rem;
+        margin-bottom:20px;
+        color:#fbbf24;
+    }
+
+    .timeline{
+        position:relative;
+        margin-top:40px;
+        padding-left:30px;
+        border-left:4px solid #fbbf24;
+    }
+
+    .timeline-item{
+        margin-bottom:40px;
+        position:relative;
+    }
+
+    .timeline-item::before{
+        content:"🎰";
+        position:absolute;
+        left:-22px;
+        top:0;
+        background:#111827;
+        border-radius:50%;
+        font-size:1.2rem;
+    }
+
+    .stats{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+        gap:20px;
+        margin-top:40px;
+    }
+
+    .stat-box{
+        background:linear-gradient(135deg,#f59e0b,#b45309);
+        padding:30px;
+        border-radius:20px;
+        text-align:center;
+        color:white;
+        box-shadow:0 0 20px rgba(245,158,11,0.5);
+    }
+
+    .stat-box h3{
+        font-size:2rem;
+    }
+
+    .gallery{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+        gap:20px;
+        margin-top:40px;
+    }
+
+    .gallery img{
+        width:100%;
+        height:250px;
+        object-fit:cover;
+        border-radius:20px;
+        transition:0.4s;
+    }
+
+    .gallery img:hover{
+        transform:scale(1.05);
+    }
+
+    footer{
+        text-align:center;
+        padding:40px;
+        background:#020617;
+        color:#999;
+    }
+
+    .btn{
+        display:inline-block;
+        margin-top:30px;
+        padding:15px 30px;
+        border-radius:50px;
+        background:linear-gradient(135deg,#fbbf24,#f59e0b);
+        color:black;
+        font-weight:bold;
+        text-decoration:none;
+        transition:0.3s;
+    }
+
+    .btn:hover{
+        transform:scale(1.1);
+        box-shadow:0 0 20px gold;
+    }
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🎲 A Szerencsejáték Világa 🎰</h1>
+    <p>
+        Ismerd meg a szerencsejáték lenyűgöző történetét az ókortól egészen a modern online kaszinók korszakáig.
+    </p>
+
+    <a href="#tortenet" class="btn">Felfedezés Indítása</a>
+</header>
+
+<nav>
+    <a href="#tortenet">Történelem</a>
+    <a href="#modern">Modern Kor</a>
+    <a href="#online">Online Játékok</a>
+    <a href="#galeria">Galéria</a>
+</nav>
+
+<section id="tortenet">
+    <h2>📜 A Szerencsejáték Története</h2>
+
+    <div class="card">
+        <p>
+            A szerencsejáték története több ezer évre nyúlik vissza. Már az ókori Kínában és Rómában is játszottak különféle fogadási játékokat.
+            Az emberek mindig szerették próbára tenni a szerencséjüket.
+        </p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Kr.e. 2300 — Kína</h3>
+                <p>Az első ismert szerencsejátékok megjelenése.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Római Birodalom</h3>
+                <p>Kockajátékok és gladiátor fogadások.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>1600-as évek</h3>
+                <p>Megjelennek az első európai kaszinók.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>1900-as évek</h3>
+                <p>Las Vegas a szerencsejáték fővárosává válik.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="modern">
+    <h2>🏙️ A Modern Szerencsejáték</h2>
+
+    <div class="card">
+        <p>
+            Napjainkban a kaszinók luxus élményt kínálnak. A rulett, póker, blackjack és nyerőgépek milliókat vonzanak világszerte.
+        </p>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h3>300+</h3>
+                <p>Kaszinó Las Vegasban</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>$500B+</h3>
+                <p>Éves globális iparág</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>100M+</h3>
+                <p>Online játékos</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="online">
+    <h2>💻 Az Online Kaszinók Kora</h2>
+
+    <div class="card">
+        <p>
+            Az internet forradalmasította a szerencsejátékot. Ma már telefonról is játszhatunk élő osztós játékokat vagy sportfogadást.
+        </p>
+
+        <p style="margin-top:20px;">
+            A modern platformok mesterséges intelligenciát, VR technológiát és élő közvetítéseket használnak a még valósághűbb élmény érdekében.
+        </p>
+    </div>
+</section>
+
+<section id="galeria">
+    <h2>🖼️ Galéria</h2>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop" alt="">
+        <img src="https://images.unsplash.com/photo-1517232115160-ff93364542dd?q=80&w=1200&auto=format&fit=crop" alt="">
+        <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop" alt="">
+        <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?q=80&w=1200&auto=format&fit=crop" alt="">
+    </div>
+</section>
+
+<footer>
+    <p>🎰 Készítve HTML & CSS használatával | GitHub Ready 🚀</p>
+</footer>
+
+</body>
+</html>
+```
